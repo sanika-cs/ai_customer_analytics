@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-06 10:38:27.593945",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_info_section",
+  "customer",
+  "customer_name",
+  "cluster_info_section",
+  "cluster",
+  "segment",
+  "payment_metrics_section",
+  "total_invoice_amount",
+  "total_paid_amount",
+  "total_pending_amount",
+  "col_break_1",
+  "paid_ratio",
+  "pending_ratio",
+  "risk_metrics_section",
+  "total_overdue_invoices",
+  "avg_days_overdue",
+  "avg_payment_delay_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_info_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cluster_info_section",
+"cluster_info_section",
+   "label": "Customer Segmentation"
+  },
+  {
+   "fieldname": "cluster",
+   "fieldtype": "Int",
+   "label": "Cluster Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "segment",
+   "fieldtype": "Select",
+   "label": "Customer Segment",
+   "options": "\nPrompt Payers (Low Risk)\nChronic Late Payers (High Risk)\nHigh-Value – Medium Risk\nDefaulters / Inactive Customers\nOccasional Late Payers (Medium Risk)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "risk_level",
+   "fieldtype": "Select",
+   "label": "Risk Level",
+   "options": "\nLow\nMedium\nHigh\nVery High",
+   "read_only": 1,
+   "in_list_view": 1,
+   "color": "red"
+  },
+  {
+   "fieldname": "cluster_description",
+   "fieldtype": "Small Text",
+   "label": "Segment Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_behavior",
+   "fieldtype": "Long Text",
+   "label": "Customer Behavior Analysis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "action_needed",
+   "fieldtype": "Data",
+   "label": "Recommended Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_metrics_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Metrics"
+  },
+  {
+   "fieldname": "total_invoice_amount",
+   "fieldtype": "Currency",
+   "label": "Total Invoice Amount",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_paid_amount",
+   "fieldtype": "Currency",
+   "label": "Total Paid Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_pending_amount",
+   "fieldtype": "Currency",
+   "label": "Total Pending Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paid_ratio",
+   "fieldtype": "Percent",
+   "label": "Paid Ratio",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pending_ratio",
+   "fieldtype": "Percent",
+   "label": "Pending Ratio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_metrics_section",
+   "fieldtype": "Section Break",
+   "label": "Risk Metrics"
+  },
+  {
+   "fieldname": "total_overdue_invoices",
+   "fieldtype": "Int",
+   "label": "Total Overdue Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "avg_days_overdue",
+   "fieldtype": "Float",
+   "label": "Average Days Overdue",
+   "read_only": 1,
+   "precision": 2
+  },
+  {
+   "fieldname": "avg_payment_delay_days",
+   "fieldtype": "Float",
+   "label": "Average Payment Delay Days",
+   "read_only": 1,
+   "precision": 2
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "search_fields": "customer,customer_name,segment",
+ "show_name_in_global_search": 1,
+ "title_field": "customer_name",
+ "default_view": "List",
+ "modified": "2025-11-06 10:38:27.593945",
+ "modified_by": "Administrator",
+ "module": "ai customer analytics",
+ "name": "customer payment analytics",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
+
+
+
+
+
+
+

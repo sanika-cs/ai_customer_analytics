@@ -1,0 +1,308 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CHURN-{####}",
+ "creation": "2025-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "territory",
+  "customer_group",
+  "section_break_churn_prediction",
+  "churn_probability",
+  "churn_risk_level",
+  "churn_status",
+  "column_break_8",
+  "last_invoice_date",
+  "recency_days",
+  "section_break_factors",
+  "churn_factors",
+  "section_break_customer_metrics",
+  "total_invoices",
+  "total_invoice_amount",
+  "avg_invoice_value",
+  "column_break_14",
+  "total_paid_amount",
+  "total_pending_amount",
+  "paid_ratio",
+  "pending_ratio",
+  "column_break_18",
+  "frequency_value",
+  "monetary_value",
+  "return_refund_frequency",
+  "credit_utilization_rate",
+  "section_break_retention",
+  "retention_strategy",
+  "column_break_23",
+  "quick_wins",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.customer_group",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_churn_prediction",
+   "fieldtype": "Section Break",
+   "label": "Churn Prediction"
+  },
+  {
+   "description": "Probability of customer churning (0-100%)",
+   "fieldname": "churn_probability",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Churn Probability",
+   "read_only": 1
+  },
+  {
+   "fieldname": "churn_risk_level",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Churn Risk Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "churn_status",
+   "fieldtype": "Data",
+   "label": "Churn Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_invoice_date",
+   "fieldtype": "Date",
+   "label": "Last Invoice Date",
+   "read_only": 1
+  },
+  {
+   "description": "Days since last purchase",
+   "fieldname": "recency_days",
+   "fieldtype": "Int",
+   "label": "Recency (Days)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_factors",
+   "fieldtype": "Section Break",
+   "label": "Churn Risk Factors"
+  },
+  {
+   "fieldname": "churn_factors",
+   "fieldtype": "Small Text",
+   "label": "Key Churn Indicators",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_customer_metrics",
+   "fieldtype": "Section Break",
+   "label": "Customer Metrics (Used for Prediction)"
+  },
+  {
+   "fieldname": "total_invoices",
+   "fieldtype": "Int",
+   "label": "Total Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_invoice_amount",
+   "fieldtype": "Currency",
+   "label": "Total Invoice Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "avg_invoice_value",
+   "fieldtype": "Currency",
+   "label": "Average Invoice Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_paid_amount",
+   "fieldtype": "Currency",
+   "label": "Total Paid Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_pending_amount",
+   "fieldtype": "Currency",
+   "label": "Total Pending Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_ratio",
+   "fieldtype": "Percent",
+   "label": "Paid Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_ratio",
+   "fieldtype": "Percent",
+   "label": "Pending Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "frequency_value",
+   "fieldtype": "Int",
+   "label": "Frequency Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "monetary_value",
+   "fieldtype": "Currency",
+   "label": "Monetary Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_refund_frequency",
+   "fieldtype": "Int",
+   "label": "Return/Refund Frequency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "credit_utilization_rate",
+   "fieldtype": "Percent",
+   "label": "Credit Utilization Rate",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_retention",
+   "fieldtype": "Section Break",
+   "label": "Retention Strategy"
+  },
+  {
+   "fieldname": "retention_strategy",
+   "fieldtype": "Text",
+   "label": "Recommended Retention Strategy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quick_wins",
+   "fieldtype": "Small Text",
+   "label": "Quick Win Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Customer Churn Prediction",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ai customer analytics",
+ "name": "Customer Churn Prediction",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

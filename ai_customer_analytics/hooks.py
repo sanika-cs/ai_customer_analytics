@@ -85,6 +85,8 @@ app_license = "unlicense"
 # before_install = "ai_customer_analytics.install.before_install"
 # after_install = "ai_customer_analytics.install.after_install"
 
+after_install = "ai_customer_analytics.install.after_install"
+
 # Uninstallation
 # ------------
 
@@ -148,23 +150,11 @@ app_license = "unlicense"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"ai_customer_analytics.tasks.all"
-# 	],
-# 	"daily": [
-# 		"ai_customer_analytics.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"ai_customer_analytics.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"ai_customer_analytics.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"ai_customer_analytics.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"ai_customer_analytics.ai_customer_analytics.tasks.update_all_customer_segments"
+	]
+}
 
 # Testing
 # -------
@@ -242,3 +232,8 @@ app_license = "unlicense"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+doc_events ={
+    "ai customer analytics":{
+        "after_insert": "ai_customer_analytics.api.create_customer_documents"
+    }
+}

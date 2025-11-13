@@ -1,0 +1,346 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CPA-{####}",
+ "creation": "2025-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "territory",
+  "customer_group",
+  "section_break_analytics",
+  "segment",
+  "risk_level",
+  "column_break_5",
+  "risk_probability",
+  "behaviour",
+  "section_break_6",
+  "recommended_action",
+  "section_break_profitability",
+  "profitability_segment",
+  "profitability_risk_indicator",
+  "column_break_prof1",
+  "net_revenue",
+  "total_discount_given",
+  "cogs",
+  "column_break_prof2",
+  "gross_profit",
+  "profit_margin_percent",
+  "overdue_penalty",
+  "final_profit",
+  "section_break_payment_metrics",
+  "total_invoice_amount",
+  "total_paid_amount",
+  "total_pending_amount",
+  "column_break_9",
+  "paid_ratio",
+  "pending_ratio",
+  "section_break_risk_metrics",
+  "total_overdue_invoices",
+  "average_days_overdue",
+  "column_break_12",
+  "average_payment_delay_days",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.customer_group",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_analytics",
+   "fieldtype": "Section Break",
+   "label": "💡 Analytics & Segmentation"
+  },
+  {
+   "fieldname": "segment",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Payment Segment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_level",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Risk Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "behaviour",
+   "fieldtype": "Small Text",
+   "label": "Behaviour",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "recommended_action",
+   "fieldtype": "Text",
+   "label": "Recommended Action",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_profitability",
+   "fieldtype": "Section Break",
+   "label": "💰 Profitability Analysis"
+  },
+  {
+   "bold": 1,
+   "fieldname": "profitability_segment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Profitability Segment",
+   "options": "\nProfitable\nProfitable but Risky\nNon-Profitable\nHigh Risk\nStandard",
+   "read_only": 1
+  },
+  {
+   "fieldname": "profitability_risk_indicator",
+   "fieldtype": "Select",
+   "label": "Risk Indicator",
+   "options": "\nGreen\nOrange\nRed\nBlue\nGray",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_prof1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Sales after discount (net_total)",
+   "fieldname": "net_revenue",
+   "fieldtype": "Currency",
+   "label": "Net Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_discount_given",
+   "fieldtype": "Currency",
+   "label": "Total Discount Given",
+   "read_only": 1
+  },
+  {
+   "description": "Cost of Goods Sold (stock_value_difference)",
+   "fieldname": "cogs",
+   "fieldtype": "Currency",
+   "label": "COGS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_prof2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "Net Revenue - COGS",
+   "fieldname": "gross_profit",
+   "fieldtype": "Currency",
+   "label": "Gross Profit",
+   "read_only": 1
+  },
+  {
+   "description": "(Final Profit / Net Revenue) × 100",
+   "fieldname": "profit_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Profit Margin %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "Penalty for payment delays (0.2% per day)",
+   "fieldname": "overdue_penalty",
+   "fieldtype": "Currency",
+   "label": "Overdue Penalty",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Gross Profit - Overdue Penalty",
+   "fieldname": "final_profit",
+   "fieldtype": "Currency",
+   "label": "Final Profit",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_payment_metrics",
+   "fieldtype": "Section Break",
+   "label": "Payment Metrics"
+  },
+  {
+   "fieldname": "total_invoice_amount",
+   "fieldtype": "Currency",
+   "label": "Total Invoice Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_paid_amount",
+   "fieldtype": "Currency",
+   "label": "Total Paid Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_pending_amount",
+   "fieldtype": "Currency",
+   "label": "Total Pending Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paid_ratio",
+   "fieldtype": "Percent",
+   "label": "Paid Ratio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_ratio",
+   "fieldtype": "Percent",
+   "label": "Pending Ratio",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_risk_metrics",
+   "fieldtype": "Section Break",
+   "label": "Risk Metrics"
+  },
+  {
+   "fieldname": "total_overdue_invoices",
+   "fieldtype": "Int",
+   "label": "Total Overdue Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_days_overdue",
+   "fieldtype": "Float",
+   "label": "Average Days Overdue",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "average_payment_delay_days",
+   "fieldtype": "Float",
+   "label": "Average Payment Delay Days",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Customer Payment Analytics",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ai_customer_analytics",
+ "name": "Customer Payment Analytics",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

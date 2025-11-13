@@ -1,1 +1,1 @@
-ai customer analytics
+ai_customer_analytics

@@ -1,0 +1,79 @@
+{
+ "cards": [
+  {
+   "card": "Customer Payment Analytics"
+  }
+ ],
+ "cards_meta": {
+  "Customer Payment Analytics": {
+   "links": [
+    {
+     "label": "Customer Payment Segments",
+     "name": "Customer Payment Segments",
+     "type": "report",
+     "doctype": "customer payment analytics"
+    },
+    {
+     "label": "Customer Payment Analysis",
+     "name": "customer payment analytics",
+     "type": "doctype"
+    }
+   ]
+  }
+ },
+ "charts": [
+  {
+   "chart_name": "Customer Segments Distribution",
+   "label": "Customer Segments"
+  },
+  {
+   "chart_name": "Payment Performance",
+   "label": "Payment Performance"
+  }
+ ],
+ "creation": "2025-11-06 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends": "Selling",
+ "extends_another_page": 1,
+ "hide_custom": 0,
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "Customer Analytics",
+ "links": [],
+ "modified": "2025-11-06 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Customer Analytics",
+ "name": "Customer Analytics",
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 1,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "format": "{} Customers",
+   "label": "All Customers",
+   "link_to": "Customer",
+   "stats_filter": "{}",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "format": "{} Customers",
+   "label": "Low Risk Customers",
+   "link_to": "Customer Payment Segments",
+   "stats_filter": "{\"segment\":\"Prompt Payers (Low Risk)\"}",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "format": "{} Customers",
+   "label": "High Risk Customers",
+   "link_to": "Customer Payment Segments",
+   "stats_filter": "{\"segment\":\"Chronic Late Payers (High Risk)\"}",
+   "type": "Report"
+  }
+ ]
+}

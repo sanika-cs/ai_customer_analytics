@@ -1,0 +1,637 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:AI-CUST-{####}",
+ "creation": "2025-11-11 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_info_section",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "customer_group",
+  "territory",
+  "column_break_6",
+  "customer_since",
+  "customer_age_days",
+  "purchase_analytics_section",
+  "total_orders",
+  "total_revenue",
+  "average_order_value",
+  "column_break_12",
+  "first_order_date",
+  "last_order_date",
+  "recency_days",
+  "column_break_16",
+  "revenue_last_30_days",
+  "revenue_last_90_days",
+  "orders_last_30_days",
+  "orders_last_90_days",
+  "section_break_22",
+  "frequency_score",
+  "monetary_value",
+  "column_break_25",
+  "return_count",
+  "return_rate",
+  "column_break_28",
+  "purchase_trend",
+  "top_products",
+  "profitability_section",
+  "profitability_segment",
+  "profitability_risk_indicator",
+  "column_break_prof1",
+  "net_revenue",
+  "total_discount_given",
+  "cogs",
+  "column_break_prof2",
+  "gross_profit",
+  "profit_margin_percent",
+  "overdue_penalty",
+  "final_profit",
+  "payment_analytics_section",
+  "total_invoiced",
+  "total_paid",
+  "total_outstanding",
+  "column_break_34",
+  "payment_completion_rate",
+  "outstanding_ratio",
+  "average_payment_delay",
+  "column_break_38",
+  "overdue_invoices",
+  "last_payment_date",
+  "payment_risk_level",
+  "engagement_metrics_section",
+  "repeat_purchase_rate",
+  "avg_order_frequency_days",
+  "column_break_44",
+  "engagement_status",
+  "ml_predictions_section",
+  "churn_probability",
+  "churn_risk_level",
+  "column_break_48",
+  "payment_segment",
+  "purchase_segment",
+  "column_break_51",
+  "predicted_risk_level",
+  "customer_value_section",
+  "customer_lifetime_value",
+  "value_tier",
+  "column_break_55",
+  "customer_health_score",
+  "health_status",
+  "ai_insights_section",
+  "ai_insights",
+  "recommendations_section",
+  "action_recommendations",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_info_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "customer.customer_group",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_since",
+   "fieldtype": "Date",
+   "label": "Customer Since",
+   "read_only": 1
+  },
+  {
+   "description": "Days since customer creation",
+   "fieldname": "customer_age_days",
+   "fieldtype": "Int",
+   "label": "Customer Age (Days)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "purchase_analytics_section",
+   "fieldtype": "Section Break",
+   "label": "📊 Purchase Analytics"
+  },
+  {
+   "fieldname": "total_orders",
+   "fieldtype": "Int",
+   "label": "Total Orders",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_revenue",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_order_value",
+   "fieldtype": "Currency",
+   "label": "Average Order Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_order_date",
+   "fieldtype": "Date",
+   "label": "First Order Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_order_date",
+   "fieldtype": "Date",
+   "label": "Last Order Date",
+   "read_only": 1
+  },
+  {
+   "description": "Days since last purchase",
+   "fieldname": "recency_days",
+   "fieldtype": "Int",
+   "label": "Recency (Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revenue_last_30_days",
+   "fieldtype": "Currency",
+   "label": "Revenue (Last 30 Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revenue_last_90_days",
+   "fieldtype": "Currency",
+   "label": "Revenue (Last 90 Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "orders_last_30_days",
+   "fieldtype": "Int",
+   "label": "Orders (Last 30 Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "orders_last_90_days",
+   "fieldtype": "Int",
+   "label": "Orders (Last 90 Days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_22",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Purchase frequency score",
+   "fieldname": "frequency_score",
+   "fieldtype": "Int",
+   "label": "Frequency Score",
+   "read_only": 1
+  },
+  {
+   "description": "Total monetary value",
+   "fieldname": "monetary_value",
+   "fieldtype": "Currency",
+   "label": "Monetary Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_count",
+   "fieldtype": "Int",
+   "label": "Total Returns",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_rate",
+   "fieldtype": "Percent",
+   "label": "Return Rate",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_28",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_trend",
+   "fieldtype": "Select",
+   "label": "Purchase Trend",
+   "options": "\nGrowing\nStable\nDeclining\nActive\nInactive\nNo Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "top_products",
+   "fieldtype": "Small Text",
+   "label": "Top 3 Products",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "profitability_section",
+   "fieldtype": "Section Break",
+   "label": "💰 Profitability Analysis"
+  },
+  {
+   "bold": 1,
+   "fieldname": "profitability_segment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Profitability Segment",
+   "options": "\nProfitable\nProfitable but Risky\nNon-Profitable\nHigh Risk\nStandard",
+   "read_only": 1
+  },
+  {
+   "fieldname": "profitability_risk_indicator",
+   "fieldtype": "Select",
+   "label": "Risk Indicator",
+   "options": "\nGreen\nOrange\nRed\nBlue\nGray",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_prof1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Sales after discount (net_total)",
+   "fieldname": "net_revenue",
+   "fieldtype": "Currency",
+   "label": "Net Revenue",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_discount_given",
+   "fieldtype": "Currency",
+   "label": "Total Discount Given",
+   "read_only": 1
+  },
+  {
+   "description": "Cost of Goods Sold (stock_value_difference)",
+   "fieldname": "cogs",
+   "fieldtype": "Currency",
+   "label": "COGS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_prof2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "Net Revenue - COGS",
+   "fieldname": "gross_profit",
+   "fieldtype": "Currency",
+   "label": "Gross Profit",
+   "read_only": 1
+  },
+  {
+   "description": "(Gross Profit / Net Revenue) × 100",
+   "fieldname": "profit_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Profit Margin %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "Penalty for payment delays (0.1% per day)",
+   "fieldname": "overdue_penalty",
+   "fieldtype": "Currency",
+   "label": "Overdue Penalty",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Gross Profit - Overdue Penalty",
+   "fieldname": "final_profit",
+   "fieldtype": "Currency",
+   "label": "Final Profit",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "payment_analytics_section",
+   "fieldtype": "Section Break",
+   "label": "💳 Payment Analytics"
+  },
+  {
+   "fieldname": "total_invoiced",
+   "fieldtype": "Currency",
+   "label": "Total Invoiced",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_paid",
+   "fieldtype": "Currency",
+   "label": "Total Paid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_outstanding",
+   "fieldtype": "Currency",
+   "label": "Total Outstanding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_34",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_completion_rate",
+   "fieldtype": "Percent",
+   "label": "Payment Completion Rate",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_ratio",
+   "fieldtype": "Percent",
+   "label": "Outstanding Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_payment_delay",
+   "fieldtype": "Float",
+   "label": "Avg Payment Delay (Days)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overdue_invoices",
+   "fieldtype": "Int",
+   "label": "Overdue Invoices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_payment_date",
+   "fieldtype": "Date",
+   "label": "Last Payment Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_risk_level",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Risk Level",
+   "options": "\nLow\nMedium\nHigh\nCritical\nUnknown",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "engagement_metrics_section",
+   "fieldtype": "Section Break",
+   "label": "🎯 Engagement Metrics"
+  },
+  {
+   "fieldname": "repeat_purchase_rate",
+   "fieldtype": "Percent",
+   "label": "Repeat Purchase Rate",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "Average days between orders",
+   "fieldname": "avg_order_frequency_days",
+   "fieldtype": "Float",
+   "label": "Avg Order Frequency (Days)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "engagement_status",
+   "fieldtype": "Select",
+   "label": "Engagement Status",
+   "options": "\nHighly Active\nActive\nModerate\nAt Risk\nInactive",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "ml_predictions_section",
+   "fieldtype": "Section Break",
+   "label": "🤖 ML Predictions"
+  },
+  {
+   "bold": 1,
+   "fieldname": "churn_probability",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Churn Probability",
+   "read_only": 1
+  },
+  {
+   "fieldname": "churn_risk_level",
+   "fieldtype": "Select",
+   "label": "Churn Risk Level",
+   "options": "\nVery Low\nLow\nModerate\nHigh\nCritical\nUnknown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_48",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_segment",
+   "fieldtype": "Data",
+   "label": "Payment Segment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_segment",
+   "fieldtype": "Data",
+   "label": "Purchase Segment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_51",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "predicted_risk_level",
+   "fieldtype": "Data",
+   "label": "Predicted Risk Level",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "customer_value_section",
+   "fieldtype": "Section Break",
+   "label": "💎 Customer Value & Health"
+  },
+  {
+   "bold": 1,
+   "fieldname": "customer_lifetime_value",
+   "fieldtype": "Currency",
+   "label": "Customer Lifetime Value (CLV)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "value_tier",
+   "fieldtype": "Select",
+   "label": "Value Tier",
+   "options": "\nVIP\nHigh Value\nMedium Value\nLow Value\nNew/Inactive\nUnknown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_55",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "Overall health score (0-100)",
+   "fieldname": "customer_health_score",
+   "fieldtype": "Float",
+   "label": "Customer Health Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "health_status",
+   "fieldtype": "Select",
+   "label": "Health Status",
+   "options": "\nExcellent\nGood\nFair\nPoor\nCritical\nUnknown",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "ai_insights_section",
+   "fieldtype": "Section Break",
+   "label": "🧠 AI Insights"
+  },
+  {
+   "fieldname": "ai_insights",
+   "fieldtype": "Text",
+   "label": "AI-Generated Insights",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "recommendations_section",
+   "fieldtype": "Section Break",
+   "label": "✨ Action Recommendations"
+  },
+  {
+   "fieldname": "action_recommendations",
+   "fieldtype": "Text",
+   "label": "Recommended Actions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "AI Customer Analytics",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ai_customer_analytics",
+ "name": "AI Customer Analytics",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

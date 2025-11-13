@@ -1,0 +1,292 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CPA-PURCH-{####}",
+ "creation": "2025-11-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "territory",
+  "customer_group",
+  "section_break_basic_metrics",
+  "total_purchases",
+  "total_amount",
+  "average_order_value",
+  "column_break_5",
+  "last_purchase_date",
+  "first_purchase_date",
+  "purchase_frequency",
+  "section_break_rfm",
+  "recency_days",
+  "frequency_score",
+  "monetary_score",
+  "column_break_12",
+  "rfm_score",
+  "customer_segment",
+  "section_break_segmentation",
+  "purchase_behavior_segment",
+  "purchase_trend",
+  "column_break_17",
+  "next_purchase_prediction",
+  "section_break_recommendations",
+  "product_recommendations",
+  "column_break_21",
+  "custom_recommendations",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "customer.territory",
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.customer_group",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_basic_metrics",
+   "fieldtype": "Section Break",
+   "label": "Purchase Metrics"
+  },
+  {
+   "fieldname": "total_purchases",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Number of Purchases",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Purchase Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_order_value",
+   "fieldtype": "Currency",
+   "label": "Average Order Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_purchase_date",
+   "fieldtype": "Date",
+   "label": "Last Purchase Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_purchase_date",
+   "fieldtype": "Date",
+   "label": "First Purchase Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_frequency",
+   "fieldtype": "Data",
+   "label": "Purchase Frequency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_rfm",
+   "fieldtype": "Section Break",
+   "label": "RFM Analysis"
+  },
+  {
+   "description": "Days since last purchase",
+   "fieldname": "recency_days",
+   "fieldtype": "Int",
+   "label": "Recency (Days)",
+   "read_only": 1
+  },
+  {
+   "description": "Frequency score (1-5 scale)",
+   "fieldname": "frequency_score",
+   "fieldtype": "Float",
+   "label": "Frequency Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "Monetary value score (1-5 scale)",
+   "fieldname": "monetary_score",
+   "fieldtype": "Float",
+   "label": "Monetary Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Composite RFM score",
+   "fieldname": "rfm_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "RFM Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_segment",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RFM Customer Segment",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_segmentation",
+   "fieldtype": "Section Break",
+   "label": "Purchase Behavior & Predictions"
+  },
+  {
+   "fieldname": "purchase_behavior_segment",
+   "fieldtype": "Data",
+   "label": "ML-Based Segment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_trend",
+   "fieldtype": "Select",
+   "label": "Purchase Trend",
+   "options": "\nIncreasing\nStable\nDecreasing\nNew Customer\nInactive",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Predicted date of next purchase based on historical patterns",
+   "fieldname": "next_purchase_prediction",
+   "fieldtype": "Date",
+   "label": "Predicted Next Purchase Date",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_recommendations",
+   "fieldtype": "Section Break",
+   "label": "Recommendations"
+  },
+  {
+   "fieldname": "product_recommendations",
+   "fieldtype": "Small Text",
+   "label": "Product Recommendations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_recommendations",
+   "fieldtype": "Small Text",
+   "label": "Marketing Recommendations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Customer Purchase Analytics",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ai customer analytics",
+ "name": "Customer Purchase Analytics",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
